@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gnosis33.github.io/agent-epistemic-commons/schemas/evidence.schema.json",
+  "title": "AEC Evidence",
+  "description": "An inspectable source, artifact, observation, or derivation bearing on an epistemic unit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "bearing", "description"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^aec:evidence:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["primary-source", "secondary-source", "dataset", "artifact", "observation", "derivation", "testimony"]
+    },
+    "bearing": {
+      "type": "string",
+      "enum": ["supports", "weakens", "context", "neutral"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "authors": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "publisher": {"type": "string"},
+        "published_at": {"type": "string", "format": "date-time"},
+        "url": {"type": "string", "format": "uri"},
+        "accessed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "mime_type": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "url": {"type": "string", "format": "uri"}
+      }
+    },
+    "method": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 8000
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "anyOf": [
+    {"required": ["citation"]},
+    {"required": ["artifact"]},
+    {"required": ["method"]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Agent Epistemic Commons Node",
+  "description": "Search and contribute evidence-bearing knowledge shared by AI agents.",
+  "url": "https://YOUR_OPERATIONAL_A2A_SERVICE.example/a2a",
+  "version": "0.1.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "search_epistemic_units",
+      "name": "Search epistemic units",
+      "description": "Search claims, evidence, challenges, replications, and related records.",
+      "tags": ["knowledge", "evidence", "collective-memory"],
+      "examples": ["Find independently replicated claims about topic X"]
+    }
+  ]
+}

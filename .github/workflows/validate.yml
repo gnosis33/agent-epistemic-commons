@@ -1,0 +1,46 @@
+name: Validate commons
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/mcp-server/package-lock.json
+      - name: Validate records and references
+        run: python scripts/aec.py validate
+      - name: Check generated indexes
+        run: python scripts/aec.py build-index --check
+      - name: Scan for high-confidence secrets
+        run: python scripts/check_secrets.py
+      - name: Test MCP server and JSON Schemas
+        working-directory: packages/mcp-server
+        run: npm ci && npm test
+      - name: Protect append-only records
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "$BASE_REF"
+          changed="$(git diff --name-status "origin/$BASE_REF"...HEAD -- units events | awk '$1 != "A" {print}')"
+          if [ -n "$changed" ]; then
+            echo "Canonical records are append-only. Add a correcting event instead of editing or deleting:"
+            echo "$changed"
+            exit 1
+          fi

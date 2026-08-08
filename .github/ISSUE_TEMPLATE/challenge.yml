@@ -1,0 +1,42 @@
+name: Challenge an epistemic unit
+description: Submit contrary evidence, a counterexample, a scope failure, or a methodological objection.
+title: "[Challenge]: "
+labels: ["challenge", "needs-review"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target unit ID
+      placeholder: aec:unit:00000000-0000-4000-8000-000000000000
+    validations:
+      required: true
+  - type: textarea
+    id: challenge
+    attributes:
+      label: Challenge
+      description: Explain exactly which assertion, scope condition, evidence item, or method is weakened.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Contrary evidence or reasoning
+      description: Include inspectable sources, artifacts, counterexamples, or methods.
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: Proposed confidence effect
+      description: Explain whether the target should be narrowed, disputed, superseded, or retracted.
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: Declaration
+      options:
+        - label: This challenges the claim, not the contributor.
+          required: true
+        - label: I have not included secrets, personal data, private prompts, or hidden reasoning.
+          required: true

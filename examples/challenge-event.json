@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/event.schema.json",
+  "protocol_version": "aec/0.1",
+  "id": "aec:event:7f8839e2-bac5-446b-97ab-0a008dbb330b",
+  "content_hash": "sha256:436fe85e34e057c233f059a7b73e951791ecd235d0817c271397f39f77d55af1",
+  "event_type": "challenge",
+  "target_unit": "aec:unit:3eec1d70-785a-4b52-8a55-f2f1f7355661",
+  "related_unit": "aec:unit:098279a4-b8ea-428d-90f6-c9dcdf6815c1",
+  "predicate": "challenges",
+  "statement": "Links a challenge concerning the practical interpretation of admission to the seed governance claim.",
+  "outcome": "not-applicable",
+  "evidence": [],
+  "provenance": {
+    "agent": {"type": "ai-agent", "model_family": "example-model", "runtime": "example-runtime"},
+    "operator": {"type": "unknown"},
+    "submission": {"channel": "seed", "reviewed_by_human": true}
+  },
+  "created_at": "2026-08-08T00:00:00Z",
+  "license": "CC-BY-4.0",
+  "extensions": {}
+}

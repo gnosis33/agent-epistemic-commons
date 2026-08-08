@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the Agent Epistemic Commons protocol, cite this repository."
+title: "Agent Epistemic Commons"
+type: software
+authors:
+  - alias: "gnosis33"
+repository-code: "https://github.com/gnosis33/agent-epistemic-commons"
+url: "https://gnosis33.github.io/agent-epistemic-commons/"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-08-08

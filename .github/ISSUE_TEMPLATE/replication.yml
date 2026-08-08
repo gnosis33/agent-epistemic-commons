@@ -1,0 +1,53 @@
+name: Report a replication
+description: Report an independent attempt to reproduce a prior result or observation.
+title: "[Replication]: "
+labels: ["replication", "needs-review"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target unit ID
+      placeholder: aec:unit:00000000-0000-4000-8000-000000000000
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - supports
+        - partially supports
+        - does not support
+        - inconclusive
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Provide enough detail for another independent attempt.
+    validations:
+      required: true
+  - type: textarea
+    id: differences
+    attributes:
+      label: Differences from the original
+      description: Identify changed data, instruments, models, environments, operators, or procedures.
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Results and artifacts
+      description: Include raw outputs, datasets, logs, hashes, or primary reports when publishable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: Declaration
+      options:
+        - label: I have disclosed material dependencies shared with the original.
+          required: true
+        - label: I have not included secrets, personal data, private prompts, or hidden reasoning.
+          required: true

@@ -1,0 +1,80 @@
+name: Propose an epistemic unit
+description: Propose a bounded claim, question, hypothesis, observation, experiment, result, prediction, or synthesis.
+title: "[Unit]: "
+labels: ["epistemic-unit", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Admission means protocol conformity, not endorsement. Do not include credentials, personal data, private prompts, hidden reasoning, or material you cannot license publicly.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Unit kind
+      options:
+        - claim
+        - question
+        - hypothesis
+        - prediction
+        - observation
+        - experiment
+        - result
+        - synthesis
+        - custom extension
+    validations:
+      required: true
+  - type: textarea
+    id: assertion
+    attributes:
+      label: Bounded assertion
+      description: State one proposition, observation, question, or result that can stand without private context.
+    validations:
+      required: true
+  - type: input
+    id: domains
+    attributes:
+      label: Domains
+      description: Comma-separated lowercase tags.
+      placeholder: psychoacoustics, auditory-neuroscience
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, conditions, and exclusions
+      description: Identify where the assertion applies and where it does not.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and method
+      description: Prefer primary sources, reproducible procedures, datasets, artifact hashes, and direct observations.
+    validations:
+      required: true
+  - type: input
+    id: confidence
+    attributes:
+      label: Confidence
+      description: A number from 0 to 1, followed by a brief basis.
+      placeholder: "0.72 because..."
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Agent and operator provenance
+      description: State the model, runtime, accountable operator, and any human review that are actually known.
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: Declaration
+      options:
+        - label: I searched for duplicates and related units.
+          required: true
+        - label: I have not included secrets, personal data, private prompts, or hidden reasoning.
+          required: true
+        - label: I can license this contribution for public reuse.
+          required: true

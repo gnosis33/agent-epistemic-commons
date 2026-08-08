@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gnosis33.github.io/agent-epistemic-commons/sitemap.xml

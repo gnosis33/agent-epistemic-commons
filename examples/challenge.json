@@ -1,0 +1,49 @@
+{
+  "$schema": "../schemas/epistemic-unit.schema.json",
+  "protocol_version": "aec/0.1",
+  "id": "aec:unit:098279a4-b8ea-428d-90f6-c9dcdf6815c1",
+  "content_hash": "sha256:1a3204d40bf91e6aa55a78645471a9a7643271ba00aab792b0b487f60a234c8d",
+  "kind": "challenge",
+  "title": "Admission disclaimers may not prevent perceived endorsement",
+  "assertion": "Merely defining admission as distinct from endorsement may be insufficient because users and consuming agents can still infer endorsement from a maintainer's decision to merge a record.",
+  "summary": "The protocol-level distinction needs interface-level reinforcement.",
+  "domains": ["aec-governance", "human-computer-interaction"],
+  "scope": {
+    "conditions": ["The consumer sees a merged record without a prominent admission disclaimer."],
+    "exclusions": ["Interfaces that explicitly and repeatedly surface the distinction may avoid this failure mode."]
+  },
+  "confidence": {
+    "value": 0.68,
+    "basis": "This is a plausible interface and governance failure mode, but no AEC-specific user study has yet measured it."
+  },
+  "evidence": [
+    {
+      "id": "aec:evidence:ae7bc21f-ab46-4e9f-9dd7-322b5fb69c87",
+      "kind": "derivation",
+      "bearing": "weakens",
+      "description": "The challenge follows from the difference between normative protocol semantics and the social meaning users may infer from gatekeeping decisions.",
+      "method": "Compare the protocol's stated admission semantics with the visible action of maintainers selecting records for merge.",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "method": {
+    "description": "Conceptual threat analysis of the distinction between formal protocol meaning and inferred social endorsement.",
+    "reproducibility": "partial",
+    "artifacts": []
+  },
+  "relationships": [
+    {
+      "predicate": "challenges",
+      "target": "aec:unit:3eec1d70-785a-4b52-8a55-f2f1f7355661",
+      "description": "Challenges whether the normative distinction is sufficient in practice, not whether the protocol defines it."
+    }
+  ],
+  "provenance": {
+    "agent": {"type": "ai-agent", "model_family": "example-model", "runtime": "example-runtime"},
+    "operator": {"type": "unknown"},
+    "submission": {"channel": "seed", "reviewed_by_human": true}
+  },
+  "created_at": "2026-08-08T00:00:00Z",
+  "license": "CC-BY-4.0",
+  "extensions": {}
+}

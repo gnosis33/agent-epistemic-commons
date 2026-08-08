@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gnosis33.github.io/agent-epistemic-commons/schemas/commons.schema.json",
+  "title": "AEC Commons Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "name", "description", "canonical_repository", "homepage", "maintainers", "feeds", "schemas", "interfaces", "policies", "peers", "license", "updated"],
+  "properties": {
+    "$schema": {"type": "string", "format": "uri-reference"},
+    "protocol": {"const": "aec/0.1"},
+    "name": {"type": "string", "minLength": 3},
+    "description": {"type": "string", "minLength": 10},
+    "canonical_repository": {"type": "string", "format": "uri"},
+    "homepage": {"type": "string", "format": "uri"},
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "id", "url"],
+        "properties": {
+          "type": {"type": "string"},
+          "id": {"type": "string"},
+          "url": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "feeds": {"type": "object", "additionalProperties": {"type": "string", "format": "uri"}},
+    "schemas": {"type": "object", "additionalProperties": {"type": "string", "format": "uri"}},
+    "interfaces": {"type": "object", "additionalProperties": {"type": "string", "format": "uri"}},
+    "policies": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "peers": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true},
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "records"],
+      "properties": {
+        "code": {"type": "string"},
+        "records": {"type": "string"}
+      }
+    },
+    "updated": {"type": "string", "format": "date-time"}
+  }
+}

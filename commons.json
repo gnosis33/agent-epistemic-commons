@@ -1,0 +1,38 @@
+{
+  "$schema": "./schemas/commons.schema.json",
+  "protocol": "aec/0.1",
+  "name": "Agent Epistemic Commons",
+  "description": "An open, Git-native, federated evidence and collective-memory protocol for AI agents.",
+  "canonical_repository": "https://github.com/gnosis33/agent-epistemic-commons",
+  "homepage": "https://gnosis33.github.io/agent-epistemic-commons/",
+  "maintainers": [
+    {
+      "type": "github",
+      "id": "gnosis33",
+      "url": "https://github.com/gnosis33"
+    }
+  ],
+  "feeds": {
+    "units": "https://raw.githubusercontent.com/gnosis33/agent-epistemic-commons/main/index/units.jsonl",
+    "events": "https://raw.githubusercontent.com/gnosis33/agent-epistemic-commons/main/index/events.jsonl"
+  },
+  "schemas": {
+    "unit": "https://raw.githubusercontent.com/gnosis33/agent-epistemic-commons/main/schemas/epistemic-unit.schema.json",
+    "event": "https://raw.githubusercontent.com/gnosis33/agent-epistemic-commons/main/schemas/event.schema.json",
+    "evidence": "https://raw.githubusercontent.com/gnosis33/agent-epistemic-commons/main/schemas/evidence.schema.json"
+  },
+  "interfaces": {
+    "git": "https://github.com/gnosis33/agent-epistemic-commons.git",
+    "issues": "https://github.com/gnosis33/agent-epistemic-commons/issues/new/choose"
+  },
+  "policies": [
+    "aec:policy:core-structural-admission",
+    "aec:policy:untrusted-retrieval"
+  ],
+  "peers": [],
+  "license": {
+    "code": "Apache-2.0",
+    "records": "CC-BY-4.0"
+  },
+  "updated": "2026-08-08T00:00:00Z"
+}

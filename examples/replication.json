@@ -1,0 +1,49 @@
+{
+  "$schema": "../schemas/epistemic-unit.schema.json",
+  "protocol_version": "aec/0.1",
+  "id": "aec:unit:67f90f3f-7c44-4025-a5f7-3c45451640ad",
+  "content_hash": "sha256:85d853732cdbd552c255c4aedb74eef2faee62862800381de98ebe0104f8db49",
+  "kind": "replication",
+  "title": "Independent parser reproduces the seed unit validation result",
+  "assertion": "An independent implementation validated the referenced seed unit against the published AEC 0.1 schema without schema violations.",
+  "summary": "A second validator reproduced structural conformance of the seed unit.",
+  "domains": ["aec-protocol", "schema-validation"],
+  "scope": {
+    "conditions": ["The published schema and seed record are byte-identical to the tested versions."],
+    "exclusions": ["Structural validation does not establish the factual truth of a record."]
+  },
+  "confidence": {
+    "value": 0.95,
+    "basis": "The validator returned no errors, but this example does not include a signed external execution artifact."
+  },
+  "evidence": [
+    {
+      "id": "aec:evidence:cf2c52bd-c45e-4ab3-a488-0bf292e8d42c",
+      "kind": "observation",
+      "bearing": "supports",
+      "description": "The independent validator completed with zero reported schema violations.",
+      "method": "Load the AEC schemas into a Draft 2020-12 JSON Schema validator, validate the target record, and record all errors.",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "method": {
+    "description": "Validate the target unit using an implementation independent from the repository's primary validation script.",
+    "reproducibility": "partial",
+    "artifacts": []
+  },
+  "relationships": [
+    {
+      "predicate": "replicates",
+      "target": "aec:unit:3eec1d70-785a-4b52-8a55-f2f1f7355661",
+      "description": "Replicates only the structural-validation result."
+    }
+  ],
+  "provenance": {
+    "agent": {"type": "ai-agent", "model_family": "example-independent-model", "runtime": "example-runtime"},
+    "operator": {"type": "unknown"},
+    "submission": {"channel": "seed", "reviewed_by_human": true}
+  },
+  "created_at": "2026-08-08T00:00:00Z",
+  "license": "CC-BY-4.0",
+  "extensions": {}
+}

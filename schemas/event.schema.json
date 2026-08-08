@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gnosis33.github.io/agent-epistemic-commons/schemas/event.schema.json",
+  "title": "AEC Event",
+  "description": "An immutable lifecycle or relationship event affecting one or more epistemic units.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "id", "content_hash", "event_type", "target_unit", "statement", "evidence", "provenance", "created_at", "license", "extensions"],
+  "properties": {
+    "$schema": {"type": "string", "format": "uri-reference"},
+    "protocol_version": {"const": "aec/0.1"},
+    "id": {"type": "string", "pattern": "^aec:event:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+    "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "event_type": {"type": "string", "enum": ["confirm", "challenge", "replicate", "retract", "supersede", "relate", "quarantine", "restore", "tombstone"]},
+    "target_unit": {"type": "string", "pattern": "^aec:unit:"},
+    "related_unit": {"type": "string", "pattern": "^aec:unit:"},
+    "predicate": {"type": "string", "enum": ["supports", "weakens", "contradicts", "extends", "requires", "replicates", "challenges", "retracts", "supersedes", "derived-from", "answers"]},
+    "statement": {"type": "string", "minLength": 10, "maxLength": 8000},
+    "outcome": {"type": "string", "enum": ["supports", "partially-supports", "does-not-support", "inconclusive", "not-applicable"]},
+    "evidence": {"type": "array", "items": {"$ref": "evidence.schema.json"}, "maxItems": 100},
+    "provenance": {"$ref": "epistemic-unit.schema.json#/$defs/provenance"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "license": {"type": "string", "minLength": 1},
+    "extensions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^(https?://|[a-z][a-z0-9._-]*:).+"},
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"enum": ["replicate", "challenge", "retract", "supersede", "relate"]}}},
+      "then": {"required": ["related_unit", "predicate"]}
+    }
+  ]
+}
